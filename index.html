@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inter IKEA Group FY24–FY26 Financial Dashboard</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 270px;
+    min-width: 0;
+    min-height: 0;
+}
+
+.pie-container {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    min-width: 0;
+    min-height: 0;
+}
+
+
+        .financial-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        .financial-grid .section-card {
+            min-width: 0;
+        }
+
+        .section-card {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            min-width: 0;
+        }
+
+        canvas {
+            max-width: 100%;
+        }
+
+        .net-result-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .net-result-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        /* FOOT TRAFFIC AND FORESTLANDS */
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        .impact-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            min-width: 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+
+        .impact-illustration {
+            width: 100%;
+            height: 125px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .impact-stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .impact-stat {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 13px;
+        }
+
+        .forest-stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 9px;
+        }
+
+        .forest-stat {
+            background: #f0fdf4;
+            border: 1px solid #dcfce7;
+            border-radius: 10px;
+            padding: 12px 8px;
+            text-align: center;
+        }
+
+        .net-profit-analysis {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        .analysis-panel {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px;
+        }        .analysis-panel h3 {
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .analysis-stat {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 13px;
+        }
+
+        .analysis-stat:last-child {
+            border-bottom: none;
+        }
+
+        .positive-text {
+            color: #15803d;
+            font-weight: 700;
+        }
+
+        .negative-text {
+            color: #dc2626;
+            font-weight: 700;
+        }
+
+        .illustration-svg {
+            width: 100%;
+            height: 100%;
+            max-width: 250px;
+        }
+
+        @media (max-width: 768px) {
+            .financial-grid,
+            .impact-grid,
+            .net-profit-analysis {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .forest-stat-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 240px;
+            }
+
+            .pie-container {
+                height: 250px;
+            }
+
+            .financial-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .net-result-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .impact-stat-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .impact-card {
+                padding: 15px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            main {
+                max-width: 100% !important;
+                padding: 8px !important;
+            }
+
+            section, .section-card, .impact-card {
+                break-inside: avoid;
+            }
+
+            .shadow-sm, .shadow-md {
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 font-sans antialiased"><header class="bg-blue-900 text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+
+        <div>
+            <h1 class="text-2xl md:text-3xl font-bold">
+                Inter IKEA Group Financial Dashboard
+            </h1>
+
+            <p class="text-blue-200 text-sm mt-1">
+                Financial Performance Comparison: FY2024–FY2026
+            </p>
+        </div>
+
+        <div class="bg-blue-800 px-4 py-2 rounded-lg text-sm border border-blue-700">
+            <strong>Sample Size (N):</strong> 3 Years |
+            <strong>Source:</strong> FY26 Annual Report
+        </div>
+
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 md:px-6 py-5 space-y-5">
+
+    <!-- KEY FINANCIAL METRICS -->
+
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+        <div class="section-card">
+            <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">
+                Worldwide IKEA Retail Sales
+            </p>
+
+            <p class="text-2xl font-bold text-slate-900 mt-2">
+                €43.8B
+            </p>
+
+            <p class="text-xs text-red-600 mt-1 font-medium">
+                FY2026 | ▼ €0.8B vs FY2025
+            </p>
+        </div>
+
+        <div class="section-card">
+            <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">
+                Total Operating Income
+            </p>
+
+            <p class="text-2xl font-bold text-slate-900 mt-2">
+                €25.864B
+            </p>
+
+            <p class="text-xs text-red-600 mt-1 font-medium">
+                FY2026 | ▼ 1.68% vs FY2025
+            </p>
+        </div>
+
+        <div class="section-card">
+            <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">
+                Net Profit
+            </p>
+
+            <p class="text-2xl font-bold text-slate-900 mt-2">
+                €1.399B
+            </p>
+
+            <p class="text-xs text-red-600 mt-1 font-medium">
+                FY2026 | ▼ €0.097B vs FY2025
+            </p>
+        </div>
+
+        <div class="section-card">
+            <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">
+                Operating Margin
+            </p>
+
+            <p class="text-2xl font-bold text-slate-900 mt-2">
+                5.64%
+            </p>
+
+            <p class="text-xs text-red-600 mt-1 font-medium">
+                FY2026 | ▼ 0.92 pp vs FY2025
+            </p>
+        </div>
+
+    </section>    <!-- TOP ROW: OPERATING INCOME AND RETAIL SALES -->
+
+    <section class="financial-grid">
+
+        <div class="section-card">
+
+            <h2 class="text-lg font-bold text-slate-900 mb-2">
+                Total Operating Income (€B)
+            </h2>
+
+            <p class="text-sm text-slate-600 mb-3">
+                Comparison of total operating income across FY2024–FY2026.
+            </p>
+
+            <div class="chart-container">
+                <canvas id="salesGoodsChart"></canvas>
+            </div>
+
+        </div>
+
+        <div class="section-card">
+
+            <h2 class="text-lg font-bold text-slate-900 mb-2">
+                Worldwide IKEA Retail Sales (€B)
+            </h2>
+
+            <p class="text-sm text-slate-600 mb-3">
+                Historical comparison of worldwide IKEA retail sales across FY2022–FY2026.
+            </p>
+
+            <div class="chart-container">
+                <canvas id="retailSalesChart"></canvas>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINANCIAL ANALYSIS AND SPLIT GRAPH INSIGHTS -->
+
+    <section class="section-card">
+
+        <h2 class="text-lg font-bold text-slate-900 mb-4">
+            Financial Analysis & Split Graph Insights
+        </h2>
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full text-sm text-left">
+
+                <thead class="bg-slate-100 text-slate-700">
+                    <tr>
+                        <th class="p-3 rounded-l-lg">Financial Metric</th>
+                        <th class="p-3">FY2024</th>
+                        <th class="p-3">FY2025</th>
+                        <th class="p-3">FY2026</th>
+                        <th class="p-3 rounded-r-lg">FY24–FY26 Change</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-slate-100">
+
+                    <tr>
+                        <td class="p-3 font-semibold">Retail Sales (€B)</td>
+                        <td class="p-3">45.10</td>
+                        <td class="p-3">44.60</td>
+                        <td class="p-3">43.80</td>
+                        <td class="p-3 text-red-600 font-semibold">−1.30B</td>
+                    </tr>
+
+                    <tr>
+                        <td class="p-3 font-semibold">Total Operating Income (€B)</td>
+                        <td class="p-3">26.538</td>
+                        <td class="p-3">26.306</td>
+                        <td class="p-3">25.864</td>
+                        <td class="p-3 text-red-600 font-semibold">−0.674B</td>
+                    </tr>
+
+                    <tr>
+                        <td class="p-3 font-semibold">Net Result (€B)</td>
+                        <td class="p-3">2.199</td>
+                        <td class="p-3">1.496</td>
+                        <td class="p-3">1.399</td>
+                        <td class="p-3 text-red-600 font-semibold">−0.800B</td>
+                    </tr>
+
+                    <tr>
+                        <td class="p-3 font-semibold">Operating Margin (%)</td>
+                        <td class="p-3">—</td>
+                        <td class="p-3">6.56</td>
+                        <td class="p-3">5.64</td>
+                        <td class="p-3 text-red-600 font-semibold">−0.92 pp</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>    <!-- COST STRUCTURE AND RECOMMENDATIONS SIDE BY SIDE -->
+
+    <section class="financial-grid">
+
+        <!-- RAW MATERIALS AND OPEX -->
+
+        <div class="section-card">
+
+            <h2 class="text-lg font-bold text-slate-900 mb-2">
+                Raw Materials, Consumables & Other Operating Expenses (€B)
+            </h2>
+
+            <p class="text-sm text-slate-600 mb-3">
+                Comparison of raw materials and consumables against other operating expenses and labour.
+            </p>
+
+            <div class="chart-container">
+                <canvas id="costComparisonChart"></canvas>
+            </div>
+
+        </div>
+
+        <!-- STRATEGIC RECOMMENDATIONS -->
+
+        <section class="section-card bg-slate-900 text-white">
+
+            <h2 class="text-lg font-bold mb-5 text-blue-400">
+                Strategic Recommendations
+            </h2>
+
+            <div class="space-y-5 text-sm text-slate-300">
+
+                <div>
+                    <h3 class="font-bold text-white mb-2">
+                        1. Cap Non-Core OpEx
+                    </h3>
+
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>
+                            Review discretionary spending and eliminate non-essential operational costs.
+                        </li>
+                        <li>
+                            Introduce departmental spending limits and monitor monthly expenditure.
+                        </li>
+                        <li>
+                            Improve operational efficiency without compromising product quality.
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-white mb-2">
+                        2. Vertical Integration
+                    </h3>
+
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>
+                            Strengthen supplier relationships to improve procurement efficiency.
+                        </li>
+                        <li>
+                            Reduce reliance on external suppliers where economically viable.
+                        </li>
+                        <li>
+                            Improve supply-chain control to reduce material and logistics costs.
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-white mb-2">
+                        3. Improve Production Capacity
+                    </h3>
+
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>
+                            Invest in modern production equipment and manufacturing technology.
+                        </li>
+                        <li>
+                            Optimise production processes to increase output and reduce waste.
+                        </li>
+                        <li>
+                            Strengthen sales forecasting and demand planning.
+                        </li>
+                        <li>
+                            Develop sales growth initiatives to attract new customers and encourage repeat purchases.
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </section>
+
+    </section>    <!-- NET PROFIT ANALYSIS AND SPLIT GRAPH -->
+
+    <section class="section-card">
+
+        <h2 class="text-lg font-bold text-slate-900 mb-2">
+            Net Profit Analysis (€B)
+        </h2>
+
+        <p class="text-sm text-slate-600 mb-5">
+            Exact net result comparison using reported figures converted from EUR millions into EUR billions.
+        </p>
+
+        <div class="net-profit-analysis">
+
+            <!-- NET PROFIT GRAPH -->
+
+            <div>
+
+                <h3 class="font-bold text-slate-800 mb-3">
+                    Net Result by Financial Year
+                </h3>
+
+                <div class="chart-container">
+                    <canvas id="netProfitChart"></canvas>
+                </div>
+
+            </div>
+
+            <!-- NET PROFIT INSIGHTS -->
+
+            <div class="analysis-panel">
+
+                <h3>
+                    FY2025–FY2026 Analysis
+                </h3>
+
+                <div class="analysis-stat">
+                    <span>FY2025 Net Result</span>
+                    <strong>€1.496B</strong>
+                </div>
+
+                <div class="analysis-stat">
+                    <span>FY2026 Net Result</span>
+                    <strong>€1.399B</strong>
+                </div>
+
+                <div class="analysis-stat">
+                    <span>Absolute Change</span>
+                    <strong class="negative-text">−€0.097B</strong>
+                </div>
+
+                <div class="analysis-stat">
+                    <span>Percentage Change</span>
+                    <strong class="negative-text">−6.48%</strong>
+                </div>
+
+                <div class="mt-4 text-sm text-slate-600 leading-relaxed">
+                    Net result declined between FY2025 and FY2026.
+                    This indicates pressure on overall profitability,
+                    despite a reduction in raw material and consumables costs.
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- EXACT NET RESULT VALUES IN BILLIONS -->
+
+        <div class="mt-5 border-t border-slate-200 pt-5">
+
+            <h3 class="text-base font-bold text-slate-900 mb-3">
+                Net Result Values (€ Billions)
+            </h3>
+
+            <div class="net-result-grid">
+
+                <div class="net-result-item">
+                    <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">
+                        FY2024
+                    </p>
+
+                    <p id="netResultFY24" class="text-xl font-bold text-slate-900 mt-2">
+                        €2.199B
+                    </p>
+                </div>
+
+                <div class="net-result-item">
+                    <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">
+                        FY2025
+                    </p>
+
+                    <p id="netResultFY25" class="text-xl font-bold text-slate-900 mt-2">
+                        €1.496B
+                    </p>
+                </div>
+
+                <div class="net-result-item">
+                    <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">
+                        FY2026
+                    </p>
+
+                    <p id="netResultFY26" class="text-xl font-bold text-slate-900 mt-2">
+                        €1.399B
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>    <!-- FOOT TRAFFIC AND BALTIC FORESTLANDS -->
+
+    <section class="space-y-4">
+
+        <div>
+            <h2 class="text-xl font-bold text-slate-900">
+                Customer Reach & Forestland Investments
+            </h2>
+
+            <p class="text-sm text-slate-600 mt-1">
+                Foot traffic and Baltic forestland statistics for FY2025 and FY2026.
+            </p>
+        </div>
+
+        <div class="impact-grid">
+
+            <!-- FOOT TRAFFIC CARD -->
+
+            <div class="impact-card">
+
+                <div class="flex items-center justify-between gap-2">
+
+                    <h3 class="text-lg font-bold text-slate-900">
+                        Worldwide Foot Traffic
+                    </h3>
+
+                    <span class="text-xs bg-blue-100 text-blue-800 px-3 py-1 rounded-full font-semibold">
+                        Visitors
+                    </span>
+
+                </div>
+
+                <!-- STORE / CUSTOMER ILLUSTRATION -->
+
+                <div class="impact-illustration">
+
+                    <svg class="illustration-svg"
+                         viewBox="0 0 300 140"
+                         xmlns="http://www.w3.org/2000/svg">
+
+                        <rect x="48" y="55" width="204" height="73"
+                              rx="5" fill="#DBEAFE"/>
+
+                        <path d="M35 57 L150 12 L265 57 Z"
+                              fill="#1E3A8A"/>
+
+                        <rect x="67" y="67" width="166" height="61"
+                              rx="3" fill="#FFFFFF"/>
+
+                        <rect x="83" y="78" width="49" height="50"
+                              fill="#93C5FD"/>
+
+                        <rect x="144" y="78" width="73" height="50"
+                              fill="#BFDBFE"/>
+
+                        <path d="M150 78 V128"
+                              stroke="#1E3A8A" stroke-width="2"/>
+
+                        <circle cx="108" cy="101" r="5" fill="#1E3A8A"/>
+                        <path d="M108 106 V120 M101 112 L115 112"
+                              stroke="#1E3A8A" stroke-width="3"
+                              stroke-linecap="round"/>
+
+                        <circle cx="180" cy="101" r="5" fill="#0D9488"/>
+                        <path d="M180 106 V120 M173 112 L187 112"
+                              stroke="#0D9488" stroke-width="3"
+                              stroke-linecap="round"/>
+
+                        <path d="M30 132 H270"
+                              stroke="#94A3B8" stroke-width="3"
+                              stroke-linecap="round"/>
+
+                        <text x="150" y="47"
+                              font-size="15"
+                              font-weight="bold"
+                              fill="#FFFFFF"
+                              text-anchor="middle">
+                            IKEA
+                        </text>
+
+                    </svg>
+
+                </div>
+
+                <p class="text-sm text-slate-600 mb-4">
+                    Comparison of worldwide customer foot traffic.
+                </p>
+
+                <div class="impact-stat-grid">
+
+                    <div class="impact-stat">
+
+                        <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">
+                            FY2025
+                        </p>
+
+                        <p class="text-2xl font-bold text-blue-900 mt-2">
+                            915M
+                        </p>
+
+                        <p class="text-xs text-slate-500 mt-1">
+                            915 million visitors
+                        </p>
+
+                    </div>
+
+                    <div class="impact-stat">
+
+                        <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">
+                            FY2026
+                        </p>
+
+                        <p class="text-2xl font-bold text-blue-900 mt-2">
+                            913M
+                        </p>
+
+                        <p class="text-xs text-slate-500 mt-1">
+                            913 million visitors
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <p class="text-xs text-red-600 font-semibold mt-3">
+                    ▼ 2 million visitors compared with FY2025
+                </p>
+
+            </div>
+                        <!-- BALTIC FORESTLANDS CARD -->
+
+            <div class="impact-card">
+
+                <div class="flex items-center justify-between gap-2">
+
+                    <h3 class="text-lg font-bold text-slate-900">
+                        Baltic Forestlands
+                    </h3>
+
+                    <span class="text-xs bg-green-100 text-green-800 px-3 py-1 rounded-full font-semibold">
+                        Sustainability
+                    </span>
+
+                </div>
+
+                <!-- FOREST ILLUSTRATION -->
+
+                <div class="impact-illustration">
+
+                    <svg class="illustration-svg"
+                         viewBox="0 0 300 140"
+                         xmlns="http://www.w3.org/2000/svg">
+
+                        <!-- Background -->
+
+                        <rect x="0" y="0" width="300" height="140"
+                              rx="10" fill="#ECFDF5"/>
+
+                        <!-- Sun -->
+
+                        <circle cx="245" cy="27" r="15"
+                                fill="#FBBF24"/>
+
+                        <!-- Distant trees -->
+
+                        <path d="M35 93 L55 40 L75 93 Z"
+                              fill="#86EFAC"/>
+
+                        <path d="M70 93 L92 32 L114 93 Z"
+                              fill="#4ADE80"/>
+
+                        <path d="M195 93 L218 37 L241 93 Z"
+                              fill="#86EFAC"/>
+
+                        <path d="M230 93 L250 48 L270 93 Z"
+                              fill="#4ADE80"/>
+
+                        <!-- Main trees -->
+
+                        <path d="M93 105 L130 22 L167 105 Z"
+                              fill="#15803D"/>
+
+                        <path d="M107 105 L130 44 L153 105 Z"
+                              fill="#16A34A"/>
+
+                        <rect x="125" y="103" width="10" height="26"
+                              fill="#92400E"/>
+
+                        <path d="M153 105 L181 39 L209 105 Z"
+                              fill="#166534"/>
+
+                        <rect x="176" y="103" width="9" height="26"
+                              fill="#92400E"/>
+
+                        <!-- Ground -->
+
+                        <path d="M10 126 Q150 112 290 126"
+                              fill="none"
+                              stroke="#15803D"
+                              stroke-width="4"
+                              stroke-linecap="round"/>
+
+                        <!-- Small vegetation -->
+
+                        <circle cx="42" cy="118" r="5" fill="#22C55E"/>
+                        <circle cx="65" cy="120" r="4" fill="#16A34A"/>
+                        <circle cx="232" cy="118" r="5" fill="#22C55E"/>
+                        <circle cx="255" cy="120" r="4" fill="#16A34A"/>
+
+                    </svg>
+
+                </div>
+
+                <p class="text-sm text-slate-600 mb-4">
+                    Baltic forestland ownership, FY2026 acquisitions and expected additional forestland.
+                </p>
+
+                <div class="forest-stat-grid">
+
+                    <div class="forest-stat">
+
+                        <p class="text-xs text-green-800 font-semibold uppercase">
+                            Currently Owned
+                        </p>
+
+                        <p class="text-xl font-bold text-green-900 mt-2">
+                            345,000+
+                        </p>
+
+                        <p class="text-xs text-green-800 mt-1">
+                            Hectares
+                        </p>
+
+                    </div>
+
+                    <div class="forest-stat">
+
+                        <p class="text-xs text-green-800 font-semibold uppercase">
+                            FY2026 Acquired
+                        </p>
+
+                        <p class="text-xl font-bold text-green-900 mt-2">
+                            150,000
+                        </p>
+
+                        <p class="text-xs text-green-800 mt-1">
+                            Hectares
+                        </p>
+
+                    </div>
+
+                    <div class="forest-stat">
+
+                        <p class="text-xs text-green-800 font-semibold uppercase">
+                            Expected
+                        </p>
+
+                        <p class="text-xl font-bold text-green-900 mt-2">
+                            24,000
+                        </p>
+
+                        <p class="text-xs text-green-800 mt-1">
+                            Hectares
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <p class="text-xs text-slate-500 mt-3">
+                    Forestland figures are presented as separate reported statistics, not as an automatically calculated combined total.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>    <!-- GEOGRAPHICAL PIE CHARTS -->
+
+    <section class="section-card">
+
+        <h2 class="text-lg font-bold text-slate-900">
+            Geographical Distribution of Operating Income
+        </h2>
+
+        <p class="text-sm text-slate-600 mt-1 mb-4">
+            Comparison of regional operating income in EUR millions.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- FY2025 PIE CHART -->
+
+            <div class="border border-slate-100 rounded-lg p-3">
+
+                <h3 class="text-center font-bold mb-2">
+                    FY2025
+                </h3>
+
+                <div class="pie-container">
+                    <canvas id="fy25GeoChart"></canvas>
+                </div>
+
+            </div>
+
+            <!-- FY2026 PIE CHART -->
+
+            <div class="border border-slate-100 rounded-lg p-3">
+
+                <h3 class="text-center font-bold mb-2">
+                    FY2026
+                </h3>
+
+                <div class="pie-container">
+                    <canvas id="fy26GeoChart"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="bg-slate-900 text-slate-400 py-4 mt-6 border-t border-slate-800">
+
+    <div class="max-w-7xl mx-auto px-6 text-center text-xs">
+
+        <p>
+            Data Source: Inter IKEA Holding B.V. Annual Report FY26
+            and supplied FY2024 financial figures.
+            Financial figures reported in EUR billions unless otherwise indicated.
+        </p>
+
+    </div>
+
+</footer>
+    
+<!-- LOAD CHART.JS FIRST -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+<!-- LOAD FINANCIAL DATA SECOND -->
+<script src="data.js"></script>
+
+<script>
+"use strict";
+
+// ==========================================
+// INITIALISE FINANCIAL DASHBOARD
+// ==========================================
+
+window.addEventListener("DOMContentLoaded", function () {
+
+    // Check Chart.js
+
+    if (typeof Chart === "undefined") {
+        console.error("Chart.js failed to load.");
+        return;
+    }
+
+    // Check financial data
+
+    const financial = window.ikeaFinancialData;
+
+    if (!financial) {
+        console.error(
+            "Financial data not loaded. Check that data.js is in the same folder as index.html."
+        );
+        return;
+    }
+
+    // ==========================================
+    // HELPER FUNCTIONS
+    // ==========================================
+
+    function getMetric(name) {
+        return financial.metrics.find(
+            item => item.category === name
+        );
+    }
+
+    function getCanvas(id) {
+        const canvas = document.getElementById(id);
+
+        if (!canvas) {
+            console.error("Canvas not found:", id);
+        }
+
+        return canvas;
+    }
+
+    function validValues(values, chartName) {
+        const valid = values.every(
+            value => typeof value === "number" &&
+                     Number.isFinite(value)
+        );
+
+        if (!valid) {
+            console.error(
+                "Invalid financial data for:", chartName, values
+            );
+        }
+
+        return valid;
+    }
+
+    // Isolate errors so one chart cannot stop the others.
+
+    function createChart(id, config) {
+        const canvas = getCanvas(id);
+
+        if (!canvas) return null;
+
+        try {
+            return new Chart(canvas, config);
+        } catch (error) {
+            console.error("Chart failed:", id, error);
+            return null;
+        }
+    }
+
+    // ==========================================
+    // LOAD FINANCIAL METRICS
+    // ==========================================
+
+    const salesGoods = getMetric("Total Operating Income");
+    const rawMaterials = getMetric("Cost of Raw Materials & Consumables");
+    const otherOpex = getMetric("Other Operating Expenses & Labour");
+
+    if (!salesGoods || !rawMaterials || !otherOpex) {
+        console.error("One or more financial metrics are missing.");
+        return;
+    }
+
+    const netResults = financial.netResultMillions;
+
+    if (!netResults) {
+        console.error("Net result data is missing.");
+        return;
+    }
+
+    // ==========================================
+    // COLOURS
+    // ==========================================
+
+    const colors = {
+        navy: "#1E3A8A",
+        teal: "#0D9488",
+        amber: "#F59E0B",
+        purple: "#8B5CF6",
+        red: "#EF4444",
+        green: "#16A34A",
+        blue: "#3B82F6",
+        pink: "#EC4899",
+        grey: "#94A3B8"
+    };
+
+    const yearColors = [
+        colors.navy,
+        colors.teal,
+        colors.amber
+    ];
+
+    const historicalSalesColors = [
+        colors.purple,
+        colors.blue,
+        colors.navy,
+        colors.teal,
+        colors.amber
+    ];    
+    // ==========================================
+    // EXACT NET RESULT VALUES
+    // CONVERT MILLIONS TO BILLIONS
+    // ==========================================
+
+    const netResultBillions = {
+        fy24: netResults.fy24 / 1000,
+        fy25: netResults.fy25 / 1000,
+        fy26: netResults.fy26 / 1000
+    };
+
+    document.getElementById("netResultFY24").textContent =
+        "€" + netResultBillions.fy24.toFixed(3) + "B";
+
+    document.getElementById("netResultFY25").textContent =
+        "€" + netResultBillions.fy25.toFixed(3) + "B";
+
+    document.getElementById("netResultFY26").textContent =
+        "€" + netResultBillions.fy26.toFixed(3) + "B";
+
+
+    // ==========================================
+    // COMMON CHART OPTIONS
+    // ==========================================
+
+    const commonOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+
+        animation: {
+            duration: 700
+        },
+
+        layout: {
+            padding: {
+                top: 30,
+                right: 55,
+                bottom: 8,
+                left: 8
+            }
+        },
+
+        plugins: {
+            legend: {
+                position: "bottom",
+
+                labels: {
+                    boxWidth: 12,
+                    padding: 15,
+                    font: {
+                        size: 11
+                    }
+                }
+            },
+
+            tooltip: {
+                callbacks: {
+                    label: context =>
+                        context.dataset.label + ": €" +
+                        Number(context.raw).toFixed(3) + "B"
+                }
+            }
+        },
+
+        scales: {
+            y: {
+                beginAtZero: true,
+
+                grid: {
+                    color: "#F1F5F9"
+                },
+
+                ticks: {
+                    callback: value => "€" + value + "B"
+                }
+            },
+
+            x: {
+                grid: {
+                    display: false
+                }
+            }
+        }
+    };
+
+
+    // ==========================================
+    // CUSTOM BAR VALUE LABELS
+    // ==========================================
+
+    const valueLabels = {
+        id: "valueLabels",
+
+        afterDatasetsDraw(chart) {
+
+            if (chart.config.type !== "bar") return;
+
+            const ctx = chart.ctx;
+            const chartArea = chart.chartArea;
+
+            chart.data.datasets.forEach((dataset, datasetIndex) => {
+
+                const meta = chart.getDatasetMeta(datasetIndex);
+
+                meta.data.forEach((bar, index) => {
+
+                    const value = dataset.data[index];
+
+                    if (!Number.isFinite(value)) return;
+
+                    const position = bar.tooltipPosition();
+
+                    ctx.save();
+
+                    ctx.fillStyle = "#334155";
+                    ctx.font = "bold 11px Arial";
+                    ctx.textBaseline = "middle";
+
+                    const label = "€" + Number(value).toFixed(3) + "B";
+
+                    if (chart.options.indexAxis === "y") {
+
+                        ctx.textAlign = "left";
+
+                        ctx.fillText(
+                            label,
+                            Math.min(position.x + 9, chartArea.right - 48),
+                            position.y
+                        );
+
+                    } else {
+
+                        ctx.textAlign = "center";
+
+                        ctx.fillText(
+                            label,
+                            position.x,
+                            position.y - 13
+                        );
+                    }
+
+                    ctx.restore();
+                });
+            });
+        }
+    };
+
+    Chart.register(valueLabels);
+
+
+    // ==========================================
+    // COMMON BAR DATASET
+    // ==========================================
+
+function createBarDataset(label, data, backgroundColor) {
+
+    return {
+        label: label,
+        data: data,
+        backgroundColor: backgroundColor,
+        borderRadius: 4,
+        barThickness: 34,
+        maxBarThickness: 36,
+        categoryPercentage: 0.95,
+        barPercentage: 0.90,
+        grouped: true
+    };
+
+}
+        // ==========================================
+    // TOTAL OPERATING INCOME
+    // ==========================================
+
+    const operatingValues = [
+        salesGoods.fy24,
+        salesGoods.fy25,
+        salesGoods.fy26
+    ];
+
+    if (validValues(operatingValues, "Operating Income")) {
+
+        createChart("salesGoodsChart", {
+
+            type: "bar",
+
+            data: {
+                labels: ["FY2024", "FY2025", "FY2026"],
+
+                datasets: [{
+                    label: "Operating Income (€B)",
+                    data: operatingValues,
+                    backgroundColor: yearColors,
+                    borderRadius: 5
+                }]
+            },
+
+            options: {
+                ...commonOptions,
+
+                plugins: {
+                    ...commonOptions.plugins,
+                    legend: {
+                        display: false
+                    }
+                },
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: value => "€" + value + "B"
+                        }
+                    },
+
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+
+    // ==========================================
+    // WORLDWIDE IKEA RETAIL SALES
+    // ==========================================
+
+    const retail = financial.worldwideRetailSales;
+
+    if (retail) {
+
+        const retailValues = [
+            retail.fy22,
+            retail.fy23,
+            retail.fy24,
+            retail.fy25,
+            retail.fy26
+        ];
+
+        if (validValues(retailValues, "Retail Sales")) {
+
+            createChart("retailSalesChart", {
+
+                type: "bar",
+
+                data: {
+                    labels: [
+                        "FY2022",
+                        "FY2023",
+                        "FY2024",
+                        "FY2025",
+                        "FY2026"
+                    ],
+
+                    datasets: [{
+                        label: "Worldwide Retail Sales (€B)",
+                        data: retailValues,
+                        backgroundColor: historicalSalesColors,
+                        borderRadius: 5
+                    }]
+                },
+
+                options: {
+                    ...commonOptions,
+
+                    indexAxis: "y",
+
+                    plugins: {
+                        ...commonOptions.plugins,
+                        legend: {
+                            display: false
+                        }
+                    },
+
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+
+                            ticks: {
+                                callback: value => "€" + value + "B"
+                            }
+                        },
+
+                        y: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+    } else {
+        console.error("Worldwide retail sales data is missing.");
+    }    // ==========================================
+    // NET PROFIT CHART
+    // EXACT VALUES IN BILLIONS
+    // ==========================================
+
+    const netValues = [
+        netResultBillions.fy24,
+        netResultBillions.fy25,
+        netResultBillions.fy26
+    ];
+
+    if (validValues(netValues, "Net Profit")) {
+
+        createChart("netProfitChart", {
+
+            type: "bar",
+
+            data: {
+                labels: ["FY2024", "FY2025", "FY2026"],
+
+                datasets: [{
+                    label: "Net Result (€B)",
+                    data: netValues,
+                    backgroundColor: yearColors,
+                    borderRadius: 5
+                }]
+            },
+
+            options: {
+                ...commonOptions,
+
+                indexAxis: "y",
+
+                plugins: {
+                    ...commonOptions.plugins,
+
+                    legend: {
+                        display: false
+                    },
+
+                    tooltip: {
+                        callbacks: {
+                            label: context =>
+                                "€" + Number(context.raw).toFixed(3) + "B"
+                        }
+                    }
+                },
+
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        suggestedMax: 2.5,
+
+                        ticks: {
+                            callback: value => "€" + value + "B"
+                        }
+                    },
+
+                    y: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+
+    // ==========================================
+    // COST STRUCTURE COMPARISON
+    // ==========================================
+
+    const costCanvas = getCanvas("costComparisonChart");
+
+    if (costCanvas) {
+
+        const costValues = [
+            rawMaterials.fy25,
+            otherOpex.fy25,
+            rawMaterials.fy26,
+            otherOpex.fy26
+        ];
+
+        if (validValues(costValues, "Cost Comparison")) {
+
+            createChart("costComparisonChart", {
+
+                type: "bar",
+
+                data: {
+                    labels: [
+                        "Raw Materials & Consumables",
+                        "Other OpEx & Labour"
+                    ],
+
+                    datasets: [
+createBarDataset(
+    "FY2025 (€B)",
+    [
+        rawMaterials.fy25,
+        otherOpex.fy25
+    ],
+    colors.navy
+),
+
+createBarDataset(
+    "FY2026 (€B)",
+    [
+        rawMaterials.fy26,
+        otherOpex.fy26
+    ],
+    colors.teal
+)
+                    ]
+                },
+
+                options: {
+                    ...commonOptions,
+    datasets: {
+        bar: {
+            categoryPercentage: 0.95,
+            barPercentage: 0.90,
+            grouped: true
+        }
+    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            suggestedMax: 25,
+
+                            grid: {
+                                color: "#F1F5F9"
+                            },
+
+                            ticks: {
+                                callback: value => "€" + value + "B"
+                            }
+                        },
+
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    }    // ==========================================
+    // PIE CHART PERCENTAGE LABELS
+    // ==========================================
+
+    const percentageLabels = {
+
+        id: "percentageLabels",
+
+        afterDatasetsDraw(chart) {
+
+            if (chart.config.type !== "pie") return;
+
+            const ctx = chart.ctx;
+            const dataset = chart.data.datasets[0];
+
+            const total = dataset.data.reduce(
+                (sum, value) => sum + value,
+                0
+            );
+
+            if (!total) return;
+
+            chart.getDatasetMeta(0).data.forEach((arc, index) => {
+
+                const value = dataset.data[index];
+
+                if (!Number.isFinite(value)) return;
+
+                const percentage = (
+                    value / total * 100
+                ).toFixed(1);
+
+                const angle = (
+                    arc.startAngle + arc.endAngle
+                ) / 2;
+
+                const radius =
+                    arc.innerRadius +
+                    (arc.outerRadius - arc.innerRadius) * 0.57;
+
+                const x = arc.x + Math.cos(angle) * radius;
+                const y = arc.y + Math.sin(angle) * radius;
+
+                ctx.save();
+
+                ctx.fillStyle = "#FFFFFF";
+                ctx.font = "bold 12px Arial";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+
+                ctx.fillText(percentage + "%", x, y);
+
+                ctx.restore();
+
+            });
+        }
+    };
+
+    Chart.register(percentageLabels);
+
+
+    // ==========================================
+    // GEOGRAPHICAL DISTRIBUTION
+    // ==========================================
+
+    const geo = financial.geographicalIncome;
+
+    if (
+        geo &&
+        Array.isArray(geo.regions) &&
+        geo.fy25 &&
+        geo.fy26
+    ) {
+
+        const geoOptions = {
+
+            responsive: true,
+            maintainAspectRatio: false,
+
+            layout: {
+                padding: 8
+            },
+
+            plugins: {
+
+                legend: {
+                    position: "bottom",
+
+                    labels: {
+                        padding: 12,
+                        boxWidth: 12,
+
+                        font: {
+                            size: 11
+                        }
+                    }
+                },
+
+                tooltip: {
+
+                    callbacks: {
+
+                        label: context => {
+
+                            const total = context.dataset.data.reduce(
+                                (a, b) => a + b,
+                                0
+                            );
+
+                            const percentage = (
+                                context.raw / total * 100
+                            ).toFixed(1);
+
+                            return context.label + ": €" +
+                                context.raw.toLocaleString() +
+                                "M (" + percentage + "%)";
+                        }
+                    }
+                }
+            }
+        };
+
+
+        // ==========================================
+        // FY2025 PIE CHART
+        // ==========================================
+
+        if (
+            Array.isArray(geo.fy25.values) &&
+            geo.fy25.values.length === geo.regions.length &&
+            validValues(geo.fy25.values, "FY2025 Geography")
+        ) {
+
+            createChart("fy25GeoChart", {
+
+                type: "pie",
+
+                data: {
+                    labels: geo.regions,
+
+                    datasets: [{
+                        data: geo.fy25.values,
+
+                        backgroundColor: [
+                            "#1E3A8A",
+                            "#0D9488",
+                            "#F59E0B"
+                        ],
+
+                        borderColor: "#FFFFFF",
+                        borderWidth: 3,
+                        hoverOffset: 10
+                    }]
+                },
+
+                options: geoOptions
+            });
+        }
+
+
+        // ==========================================
+        // FY2026 PIE CHART
+        // ==========================================
+
+        if (
+            Array.isArray(geo.fy26.values) &&
+            geo.fy26.values.length === geo.regions.length &&
+            validValues(geo.fy26.values, "FY2026 Geography")
+        ) {
+
+            createChart("fy26GeoChart", {
+
+                type: "pie",
+
+                data: {
+                    labels: geo.regions,
+
+                    datasets: [{
+                        data: geo.fy26.values,
+
+                        backgroundColor: [
+                            "#7C3AED",
+                            "#EC4899",
+                            "#06B6D4"
+                        ],
+
+                        borderColor: "#FFFFFF",
+                        borderWidth: 3,
+                        hoverOffset: 10
+                    }]
+                },
+
+                options: geoOptions
+            });
+        }
+
+    } else {
+
+        console.error(
+            "Geographical income data is missing or incorrectly structured."
+        );
+    }    // ==========================================
+    // DASHBOARD INITIALISATION COMPLETE
+    // ==========================================
+
+    console.log("Inter IKEA Financial Dashboard loaded successfully.");
+
+});
+
+</script>
+
+</body>
+</html>
